@@ -27,6 +27,7 @@
         <?= \Nomen\Src\Loading::styleTag($href, false) ?>
     <?php endforeach; ?>
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
+    <meta name="csrf-token" content="<?= htmlspecialchars(\Nomen\Src\Csrf::getToken()) ?>">
     <script>
         // 阻止主题切换闪烁：在 CSS 加载前就设置好主题
         (function(){
