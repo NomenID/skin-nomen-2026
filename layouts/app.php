@@ -21,10 +21,10 @@ $brand = \Nomen\Src\Brand::all();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title><?php $t = $title ?? $brand['name']; echo htmlspecialchars($t === $brand['name'] ? $t : "$t - " . $brand['name']); ?></title>
-    <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=qetluasm') ?>
+    <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=83122aef') ?>
     <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=ye7kz9dv') ?>
     <?php if (\Nomen\Src\I18n::isRtl()): ?>
-        <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=31472968') ?>
+        <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=95eebc68') ?>
     <?php endif; ?>
     <?php foreach (\Nomen\Src\Plugins::styles() as $href): ?>
         <?= \Nomen\Src\Loading::styleTag($href, false) ?>
