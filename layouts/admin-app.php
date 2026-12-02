@@ -23,7 +23,7 @@ $brand = \Nomen\Src\Brand::all();
     <title><?= htmlspecialchars($brand['name']) ?> <?= htmlspecialchars(\Nomen\Src\I18n::t('Admin')) ?></title>
     <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=83122aef') ?>
     <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=ye7kz9dv') ?>
-    <?= \Nomen\Src\Loading::styleTag('/css/admin.css?v=99c3f0da') ?>
+    <?= \Nomen\Src\Loading::styleTag('/css/admin.css?v=5a0e418c') ?>
     <?php if (\Nomen\Src\I18n::isRtl()): ?>
         <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=95eebc68') ?>
     <?php endif; ?>
