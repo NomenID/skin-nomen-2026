@@ -28,7 +28,7 @@
     <?php endforeach; ?>
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <meta name="csrf-token" content="<?= htmlspecialchars(\Nomen\Src\Csrf::getToken()) ?>">
-    <script>
+    <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
         // 阻止主题切换闪烁：在 CSS 加载前就设置好主题
         (function(){
             var t = localStorage.getItem('theme');
@@ -78,13 +78,13 @@
                         <?php endif; ?>
                     <?php endforeach; ?>
                     <span class="nav-user"><?php if ($navAvatar): ?><img src="<?= htmlspecialchars($navAvatar) ?>" alt="" class="nav-avatar"><?php endif; ?><?= htmlspecialchars(\Nomen\Src\Session::get('username', '')) ?></span>
-                    <button class="nav-link nav-link--danger" onclick="handleLogout()"><?= t('Sign out') ?></button>
+                    <button type="button" class="nav-link nav-link--danger" data-action="logout"><?= t('Sign out') ?></button>
                 <?php else: ?>
                     <a href="/login" class="nav-link"><?= t('Sign in') ?></a>
                     <a href="/register" class="btn btn-primary btn-sm"><?= t('Sign up') ?></a>
                 <?php endif; ?>
                 <?php if (\Nomen\Src\I18n::switchingAllowed()): require \Nomen\Src\Skins::template('_lang_picker'); endif; ?>
-                <button class="theme-toggle" onclick="toggleTheme()" title="<?= t('Switch theme') ?>" aria-label="<?= t('Toggle light / dark theme') ?>">
+                <button type="button" class="theme-toggle" data-action="toggle-theme" title="<?= t('Switch theme') ?>" aria-label="<?= t('Toggle light / dark theme') ?>">
                     <span class="icon icon-sun"></span>
                     <span class="icon icon-moon"></span>
                 </button>
@@ -111,7 +111,7 @@
             ];
         }
         $drawerLinks[] = ['type' => 'divider'];
-        $drawerLinks[] = ['label' => t('Sign out'), 'icon' => 'logout', 'danger' => true, 'onclick' => 'handleLogout()'];
+        $drawerLinks[] = ['label' => t('Sign out'), 'icon' => 'logout', 'danger' => true, 'action' => 'logout'];
     }
     echo \Nomen\Src\Response::viewPartial('_mobile_menu', [
         'menuLinks' => $drawerLinks,
@@ -120,7 +120,7 @@
     ?>
 
     <script src="<?= \Nomen\Src\I18n::catalogUrl() ?>"></script>
-    <script src="/js/app.js?v=kbjnj594"></script>
+    <script src="/js/app.js?v=a626a655"></script>
     <?php foreach (\Nomen\Src\Plugins::scripts() as $src): ?>
         <script src="<?= htmlspecialchars($src) ?>"></script>
     <?php endforeach; ?>

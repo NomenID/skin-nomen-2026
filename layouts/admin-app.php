@@ -31,7 +31,7 @@ $brand = \Nomen\Src\Brand::all();
         <?= \Nomen\Src\Loading::styleTag($href, false) ?>
     <?php endforeach; ?>
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
-    <script>
+    <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
         (function(){
             var t = localStorage.getItem('theme');
             if (t) {

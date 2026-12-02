@@ -30,7 +30,7 @@ $brand = \Nomen\Src\Brand::all();
         <?= \Nomen\Src\Loading::styleTag($href, false) ?>
     <?php endforeach; ?>
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
-    <script>
+    <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
         // 阻止主题切换闪烁：在 CSS 加载前就设置好主题
         (function(){
             var t = localStorage.getItem('theme');
