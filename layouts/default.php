@@ -13,8 +13,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="<?= htmlspecialchars($brand['base_url']) ?><?= rtrim(strtolower(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)), '/') ?: '/' ?>">
     <title><?php $t = $title ?? $brand['name']; echo htmlspecialchars($t === $brand['name'] ? $t : "$t - " . $brand['name']); ?></title>
-    <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=051e7046') ?>
-    <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=fd2928e6') ?>
+    <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=83122aef') ?>
+    <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=856e92e6') ?>
     <?php if (\Nomen\Src\I18n::isRtl()): ?>
         <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=95eebc68') ?>
     <?php endif; ?>
@@ -37,10 +37,6 @@
             } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
                 document.documentElement.setAttribute('data-theme', 'light');
             }
-            var sky = localStorage.getItem('sky');
-            if (sky) {
-                document.documentElement.setAttribute('data-sky', sky);
-            }
         })();
     </script>
     <?= \Nomen\Src\Hooks::filter('layout.head', '', 'default') ?>
@@ -59,79 +55,40 @@
             <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="<?= t('Menu') ?>" aria-expanded="false" aria-controls="mobile-menu-drawer">
                 <span></span><span></span><span></span>
             </button>
-            <span class="header-title" data-header-title></span>
-            <?php
-            $navUserId = \Nomen\Src\Session::get('user_id');
-            $navUserId = $navUserId ? (int)$navUserId : null;
-            $navItems = \Nomen\Src\Nav::items($navUserId);
-            $navAvatar = $navUserId ? \Nomen\Controllers\DashboardController::avatarUrlForUser($navUserId) : null;
-            $notifUnread = $navUserId ? \Nomen\Src\NotificationHelper::unreadCount($navUserId) : 0;
-            $notifLatest = $notifUnread > 0 ? \Nomen\Src\NotificationHelper::latestUnread($navUserId) : null;
-            $mainItems = [];
-            $userItems = [];
-            $notifItem = null;
-            foreach ($navItems as $item) {
-                if ($item['key'] === 'notifications') {
-                    $notifItem = $item;
-                } elseif (($item['group'] ?? 'main') === 'user') {
-                    $userItems[] = $item;
-                } else {
-                    $mainItems[] = $item;
-                }
-            }
-            ?>
-            <nav class="nav nav--main" id="mainNav" aria-label="<?= t('Menu') ?>">
-                <?php foreach ($mainItems as $item): ?>
-                    <a href="<?= htmlspecialchars($item['href']) ?>" class="nav-link"><?= htmlspecialchars($item['label']) ?></a>
-                <?php endforeach; ?>
-            </nav>
-            <div class="header-tools">
+            <nav class="nav" id="mainNav">
+                <?php
+                $navUserId = \Nomen\Src\Session::get('user_id');
+                $navUserId = $navUserId ? (int)$navUserId : null;
+                $navItems = \Nomen\Src\Nav::items($navUserId);
+                $navAvatar = $navUserId ? \Nomen\Controllers\DashboardController::avatarUrlForUser($navUserId) : null;
+                $notifUnread = $navUserId ? \Nomen\Src\NotificationHelper::unreadCount($navUserId) : 0;
+                $notifLatest = $notifUnread > 0 ? \Nomen\Src\NotificationHelper::latestUnread($navUserId) : null;
+                ?>
                 <?php if ($navUserId): ?>
-                    <?php if ($notifItem): ?>
-                    <a href="<?= htmlspecialchars($notifItem['href']) ?>" class="icon-btn nav-notif" title="<?= htmlspecialchars($notifItem['label']) ?>" aria-label="<?= htmlspecialchars($notifItem['label']) ?>" data-notif-unread="<?= $notifUnread ?>"
+                    <?php foreach ($navItems as $item): ?>
+                        <?php if ($item['key'] === 'notifications'): ?>
+                    <a href="<?= htmlspecialchars($item['href']) ?>" class="nav-notif" title="<?= htmlspecialchars($item['label']) ?>" aria-label="<?= htmlspecialchars($item['label']) ?>" data-notif-unread="<?= $notifUnread ?>"
                        <?php if ($notifLatest): ?>
                        data-notif-latest-id="<?= (int)$notifLatest['id'] ?>"
                        data-notif-latest-title="<?= htmlspecialchars($notifLatest['title']) ?>"
                        data-notif-latest-link="<?= htmlspecialchars($notifLatest['link'] ?: ('/notifications/' . (int)$notifLatest['id'])) ?>"
                        <?php endif; ?>><span class="icon icon-bell"></span><?php if ($notifUnread > 0): ?><span class="nav-notif__count"><?= $notifUnread > 99 ? '99+' : $notifUnread ?></span><?php endif; ?></a>
-                    <?php endif; ?>
-                    <details class="n-menu">
-                        <summary class="n-menu__trigger--user">
-                            <?php if ($navAvatar): ?><img src="<?= htmlspecialchars($navAvatar) ?>" alt="" class="nav-avatar"><?php endif; ?>
-                            <span class="n-menu__name"><?= htmlspecialchars((string)\Nomen\Src\Session::get('username', '')) ?></span>
-                            <svg class="lang-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                        </summary>
-                        <div class="n-menu__panel">
-                            <?php foreach ($userItems as $item): ?>
-                            <a href="<?= htmlspecialchars($item['href']) ?>" class="n-menu__item"><?php if ($item['icon'] !== ''): ?><span class="icon icon-<?= htmlspecialchars($item['icon']) ?>" aria-hidden="true"></span><?php endif; ?><span><?= htmlspecialchars($item['label']) ?></span></a>
-                            <?php endforeach; ?>
-                            <?php if ($userItems): ?><hr class="n-menu__divider"><?php endif; ?>
-                            <button type="button" class="n-menu__item n-menu__item--danger" data-action="logout"><span class="icon icon-logout" aria-hidden="true"></span><span><?= t('Sign out') ?></span></button>
-                        </div>
-                    </details>
+                        <?php else: ?>
+                    <a href="<?= htmlspecialchars($item['href']) ?>" class="nav-link"><?= htmlspecialchars($item['label']) ?></a>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                    <span class="nav-user"><?php if ($navAvatar): ?><img src="<?= htmlspecialchars($navAvatar) ?>" alt="" class="nav-avatar"><?php endif; ?><?= htmlspecialchars(\Nomen\Src\Session::get('username', '')) ?></span>
+                    <button type="button" class="nav-link nav-link--danger" data-action="logout"><?= t('Sign out') ?></button>
                 <?php else: ?>
                     <a href="/login" class="nav-link"><?= t('Sign in') ?></a>
                     <a href="/register" class="btn btn-primary btn-sm"><?= t('Sign up') ?></a>
                 <?php endif; ?>
                 <?php if (\Nomen\Src\I18n::switchingAllowed()): require \Nomen\Src\Skins::template('_lang_picker'); endif; ?>
-                <details class="n-menu">
-                    <summary class="theme-toggle" title="<?= t('Appearance') ?>" aria-label="<?= t('Toggle light / dark theme') ?>">
-                        <span class="icon icon-sun"></span>
-                        <span class="icon icon-moon"></span>
-                    </summary>
-                    <div class="n-menu__panel">
-                        <p class="n-menu__label"><?= t('Theme') ?></p>
-                        <div class="n-segmented" role="group" aria-label="<?= t('Theme') ?>">
-                            <button type="button" class="n-segmented__btn" data-theme-value="light"><span class="icon icon-sun" aria-hidden="true"></span><?= t('Light') ?></button>
-                            <button type="button" class="n-segmented__btn" data-theme-value="dark"><span class="icon icon-moon" aria-hidden="true"></span><?= t('Dark') ?></button>
-                        </div>
-                        <label class="n-switch-row">
-                            <span><?= t('Starfield background') ?></span>
-                            <input type="checkbox" class="n-switch" data-sky-toggle>
-                        </label>
-                    </div>
-                </details>
-            </div>
+                <button type="button" class="theme-toggle" data-action="toggle-theme" title="<?= t('Switch theme') ?>" aria-label="<?= t('Toggle light / dark theme') ?>">
+                    <span class="icon icon-sun"></span>
+                    <span class="icon icon-moon"></span>
+                </button>
+            </nav>
         </div>
     </header>
 
@@ -142,8 +99,9 @@
     <?php \Nomen\Src\Footer::render('default'); ?>
 
     <?php
+    $drawerUserId = \Nomen\Src\Session::get('user_id');
     $drawerLinks = [];
-    if ($navUserId) {
+    if ($drawerUserId) {
         foreach ($navItems as $item) {
             $drawerLinks[] = [
                 'href'  => $item['href'],
@@ -157,12 +115,12 @@
     }
     echo \Nomen\Src\Response::viewPartial('_mobile_menu', [
         'menuLinks' => $drawerLinks,
-        'menuUser' => $navUserId ? ['name' => (string)\Nomen\Src\Session::get('username', ''), 'avatar' => $navAvatar] : null,
+        'menuUser' => $drawerUserId ? ['name' => (string)\Nomen\Src\Session::get('username', ''), 'avatar' => $navAvatar] : null,
     ]);
     ?>
 
     <script src="<?= \Nomen\Src\I18n::catalogUrl() ?>"></script>
-    <script src="/js/app.js?v=0d454a98"></script>
+    <script src="/js/app.js?v=a626a655"></script>
     <?php foreach (\Nomen\Src\Plugins::scripts() as $src): ?>
         <script src="<?= htmlspecialchars($src) ?>"></script>
     <?php endforeach; ?>

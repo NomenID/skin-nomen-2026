@@ -21,8 +21,8 @@ $brand = \Nomen\Src\Brand::all();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title><?php $t = $title ?? $brand['name']; echo htmlspecialchars($t === $brand['name'] ? $t : "$t - " . $brand['name']); ?></title>
-    <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=051e7046') ?>
-    <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=fd2928e6') ?>
+    <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=83122aef') ?>
+    <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=856e92e6') ?>
     <?php if (\Nomen\Src\I18n::isRtl()): ?>
         <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=95eebc68') ?>
     <?php endif; ?>
@@ -38,10 +38,6 @@ $brand = \Nomen\Src\Brand::all();
                 document.documentElement.setAttribute('data-theme', t);
             } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
                 document.documentElement.setAttribute('data-theme', 'light');
-            }
-            var sky = localStorage.getItem('sky');
-            if (sky) {
-                document.documentElement.setAttribute('data-sky', sky);
             }
         })();
     </script>
