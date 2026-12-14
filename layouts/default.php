@@ -13,8 +13,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="<?= htmlspecialchars($brand['base_url']) ?><?= rtrim(strtolower(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)), '/') ?: '/' ?>">
     <title><?php $t = $title ?? $brand['name']; echo htmlspecialchars($t === $brand['name'] ? $t : "$t - " . $brand['name']); ?></title>
-    <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=83122aef') ?>
-    <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=856e92e6') ?>
+    <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=2cf97af9') ?>
+    <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=45f9eb22') ?>
     <?php if (\Nomen\Src\I18n::isRtl()): ?>
         <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=95eebc68') ?>
     <?php endif; ?>
