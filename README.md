@@ -16,7 +16,7 @@ git clone https://github.com/NomenID/skin-nomen-2026.git skins/nomen-2026
 
 Nomen 2026 已进入维护模式，功能维护到 **2027 年 7 月 31 日**；这之后仍可能发布安全和兼容性更新，但不作保证。
 
-它的版本号是 1.x，这是它自己的皮肤版本线，不是这次改出来的。
+维护期的版本号按日期写，比如 `2026.12.15`。
 
 想要新界面用 [Nomen 2027](https://github.com/NomenID/skin-nomen-2027)。
 
